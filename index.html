@@ -547,6 +547,6 @@ window.tildastatscroll='yes';setTimeout(function(){(function(d,w,k,o,g) {var n=d
   <script>
     const o=document.querySelector('#bonus'),c=document.querySelector('.close'),b=document.querySelector('.copy'),t=document.querySelector('.toast');
     setTimeout(()=>o.classList.add('show'),900);c.onclick=()=>o.classList.remove('show');o.onclick=e=>{if(e.target===o)o.classList.remove('show')};document.onkeydown=e=>{if(e.key==='Escape')o.classList.remove('show')};
-    b.onclick=async()=>{try{await navigator.clipboard.writeText('ResalePlay')}catch(e){}b.textContent='Готово';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+    b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('ResalePlay');ok=true}catch(e){}if(!ok){const x=document.createElement('textarea');x.value='ResalePlay';x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}b.textContent='Готово';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
   
 document.addEventListener("click",e=>{if(e.target.closest("a"))e.preventDefault()});</script></body> </html>
